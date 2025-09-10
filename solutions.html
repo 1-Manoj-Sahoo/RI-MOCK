@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSSSC CRE 2025 - Solutions</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .solutions-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin: 20px auto;
+            max-width: 1000px;
+            padding: 30px;
+        }
+        
+        .subject-header {
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 30px 0 20px 0;
+            font-weight: 600;
+        }
+        
+        .question-card {
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .question-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .question-header {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            justify-content: between;
+            align-items: center;
+        }
+        
+        .question-number {
+            background: #007bff;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: 600;
+            margin-right: 15px;
+        }
+        
+        .question-text {
+            flex-grow: 1;
+            font-weight: 500;
+            color: #495057;
+        }
+        
+        .answer-status {
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-correct {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .status-incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .status-unattempted {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .options-section {
+            padding: 20px;
+        }
+        
+        .option-item {
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 8px 0;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .option-correct {
+            background-color: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+            font-weight: 600;
+        }
+        
+        .option-user-incorrect {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+            font-weight: 600;
+        }
+        
+        .option-normal {
+            background-color: #f8f9fa;
+            border-color: #dee2e6;
+            color: #495057;
+        }
+        
+        .explanation-section {
+            background-color: #e7f3ff;
+            border-top: 1px solid #dee2e6;
+            padding: 20px;
+        }
+        
+        .explanation-title {
+            color: #0066cc;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .explanation-text {
+            color: #495057;
+            line-height: 1.6;
+        }
+        
+        .filter-tabs {
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .filter-btn {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            color: #495057;
+            padding: 8px 20px;
+            margin: 0 5px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active {
+            background: #007bff;
+            border-color: #007bff;
+            color: white;
+        }
+        
+        .filter-btn:hover {
+            background: #e9ecef;
+        }
+        
+        .filter-btn.active:hover {
+            background: #0056b3;
+        }
+        
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+        
+        .summary-stats {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .summary-stats .row div {
+            border-right: 1px solid #dee2e6;
+        }
+        
+        .summary-stats .row div:last-child {
+            border-right: none;
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007bff;
+        }
+        
+        .stat-label {
+            color: #6c757d;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .solutions-container {
+                margin: 10px;
+                padding: 15px;
+            }
+            
+            .question-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .question-number {
+                margin-bottom: 10px;
+            }
+            
+            .back-button {
+                position: relative;
+                top: auto;
+                left: auto;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="back-button">
+        <button class="btn btn-outline-light" onclick="goBackToResults()">
+            <i class="fas fa-arrow-left me-2"></i>Back to Results
+        </button>
+    </div>
+
+    <div class="container">
+        <div class="solutions-container">
+            <div class="text-center mb-4">
+                <h2><i class="fas fa-clipboard-list me-2"></i>Mock Test Solutions</h2>
+                <h5>Test <span id="testNumber">1</span> - Detailed Answer Key</h5>
+            </div>
+
+            <!-- Summary Statistics -->
+            <div class="summary-stats">
+                <div class="row">
+                    <div class="col-3">
+                        <div class="stat-number" id="totalQuestions">100</div>
+                        <div class="stat-label">Total Questions</div>
+                    </div>
+                    <div class="col-3">
+                        <div class="stat-number status-correct" id="correctAnswers">0</div>
+                        <div class="stat-label">Correct</div>
+                    </div>
+                    <div class="col-3">
+                        <div class="stat-number status-incorrect" id="incorrectAnswers">0</div>
+                        <div class="stat-label">Incorrect</div>
+                    </div>
+                    <div class="col-3">
+                        <div class="stat-number status-unattempted" id="unattemptedAnswers">0</div>
+                        <div class="stat-label">Unattempted</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="filter-tabs">
+                <button class="filter-btn active" onclick="filterQuestions('all')">All Questions</button>
+                <button class="filter-btn" onclick="filterQuestions('correct')">Correct</button>
+                <button class="filter-btn" onclick="filterQuestions('incorrect')">Incorrect</button>
+                <button class="filter-btn" onclick="filterQuestions('unattempted')">Unattempted</button>
+            </div>
+
+            <!-- Solutions Content -->
+            <div id="solutionsContent">
+                <!-- Content will be generated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let solutionData = null;
+        let currentFilter = 'all';
+
+        // Question database (same as in mock-test-engine.js)
+        const questionDatabase = {
+            mathematics: [
+                {
+                    "question": "A sum of money lent at simple interest amounts to Rs.880 in 2 years and to Rs.920 in 3 years. The sum of money (in rupees) is.",
+                    "options": ["760", "700", "800", "784"],
+                    "answer": 2,
+                    "explanation": "Annual interest = 920 − 880 = 40, principal = 880 − 2 × 40 = 800."
+                },
+                {
+                    "question": "A can do a piece of work in 30 days. He works at it for 5 days and then B finishes it in 20 days. In what time can A and B together do it?",
+                    "options": ["16 2/3 days", "13 1/3 days", "17 1/3 days", "16 1/2 days"],
+                    "answer": 1,
+                    "explanation": "A's rate = 1/30, B's rate = (5/6)/20 = 1/24, combined rate = 1/30 + 1/24 = 3/40 ⇒ time = 40/3 = 13⅓ days."
+                }
+                // Add more questions as needed...
+            ],
+            generalStudies: [
+                {
+                    "question": "Which of the following is the most Urbanised district of Odisha as per the 2011 Census?",
+                    "options": ["Jharsuguda", "Angul", "Kandhamal", "Khordha"],
+                    "answer": 3,
+                    "explanation": "Khordha district, which houses Bhubaneswar, had the highest proportion of urban population in Odisha in 2011."
+                }
+                // Add more questions...
+            ],
+            english: [
+                {
+                    "question": "He owns a Jeep __ a car.",
+                    "options": ["as well as", "by", "since", "according to"],
+                    "answer": 0,
+                    "explanation": "'As well as' is a conjunction meaning 'in addition to' and correctly connects two nouns showing he owns both items."
+                }
+                // Add more questions...
+            ],
+            odia: [
+                {
+                    "question": "'ଜିଲ୍ଲା'- ଏହା କେଉଁ ଶବ୍ଦ ?",
+                    "options": ["ପର୍ତ୍ତୁଗୀଜ", "ପାରସି", "ଆରବୀ", "ତୁର୍କୀ"],
+                    "answer": 0,
+                    "explanation": "'ଜିଲ୍ଲା' ଶବ୍ଦଟି ପର୍ତ୍ତୁଗୀଜ ଭାଷା ଭିତ୍ତିକ ଶବ୍ଦ ଯାହା ଇଂରେଜୀ 'district' ମାଧ୍ୟମରେ ଓଡ଼ିଆରେ ଆସିଛି।"
+                }
+                // Add more questions...
+            ],
+            logicalReasoning: [
+                {
+                    "question": "Select the option that is related to the third term in the same way as the second term is related to the first term. Jute : Sack :: Wood : ?",
+                    "options": ["Furniture", "Brown", "Plastic", "Hard"],
+                    "answer": 0,
+                    "explanation": "A sack is made of jute, and furniture is made of wood."
+                }
+                // Add more questions...
+            ]
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSolutions();
+        });
+
+        function loadSolutions() {
+            try {
+                solutionData = JSON.parse(localStorage.getItem('solutionData'));
+                
+                if (!solutionData) {
+                    alert('No solution data found!');
+                    window.location.href = 'result.html';
+                    return;
+                }
+
+                // Set test number
+                document.getElementById('testNumber').textContent = solutionData.testNumber;
+                
+                // Set summary statistics
+                document.getElementById('correctAnswers').textContent = solutionData.correct;
+                document.getElementById('incorrectAnswers').textContent = solutionData.incorrect;
+                document.getElementById('unattemptedAnswers').textContent = solutionData.unattempted;
+                
+                // Generate solutions
+                generateSolutions();
+                
+            } catch (error) {
+                console.error('Error loading solutions:', error);
+                alert('Error loading solutions!');
+                window.location.href = 'result.html';
+            }
+        }
+
+        function generateSolutions() {
+            const subjects = [
+                { name: "Mathematics", pool: questionDatabase.mathematics, range: [0, 19], icon: "fas fa-calculator" },
+                { name: "General Studies", pool: questionDatabase.generalStudies, range: [20, 39], icon: "fas fa-globe" },
+                { name: "English", pool: questionDatabase.english, range: [40, 59], icon: "fas fa-language" },
+                { name: "Odia", pool: questionDatabase.odia, range: [60, 79], icon: "fas fa-font" },
+                { name: "Logical Reasoning", pool: questionDatabase.logicalReasoning, range: [80, 99], icon: "fas fa-brain" }
+            ];
+
+            let html = '';
+            
+            subjects.forEach(subject => {
+                html += `<div class="subject-header">
+                    <i class="${subject.icon} me-2"></i>${subject.name} (Questions ${subject.range[0] + 1}-${subject.range[1] + 1})
+                </div>`;
+                
+                for (let i = subject.range[0]; i <= subject.range[1]; i++) {
+                    const questionData = getQuestionForIndex(i);
+                    const userAnswer = solutionData.userAnswers[i];
+                    const correctAnswer = String.fromCharCode(65 + questionData.answer);
+                    
+                    let status, statusClass;
+                    if (userAnswer === null) {
+                        status = 'Unattempted';
+                        statusClass = 'status-unattempted';
+                    } else if (userAnswer === correctAnswer) {
+                        status = 'Correct';
+                        statusClass = 'status-correct';
+                    } else {
+                        status = 'Incorrect';
+                        statusClass = 'status-incorrect';
+                    }
+                    
+                    html += generateQuestionHtml(i + 1, questionData, userAnswer, correctAnswer, status, statusClass);
+                }
+            });
+            
+            document.getElementById('solutionsContent').innerHTML = html;
+        }
+
+        function getQuestionForIndex(questionIndex) {
+            const subjects = [
+                { name: "Mathematics", pool: questionDatabase.mathematics, range: [0, 19] },
+                { name: "General Studies", pool: questionDatabase.generalStudies, range: [20, 39] },
+                { name: "English", pool: questionDatabase.english, range: [40, 59] },
+                { name: "Odia", pool: questionDatabase.odia, range: [60, 79] },
+                { name: "Logical Reasoning", pool: questionDatabase.logicalReasoning, range: [80, 99] }
+            ];
+
+            let selectedSubject = subjects[0];
+            for (let subject of subjects) {
+                if (questionIndex >= subject.range[0] && questionIndex <= subject.range[1]) {
+                    selectedSubject = subject;
+                    break;
+                }
+            }
+
+            const poolIndex = questionIndex - selectedSubject.range[0];
+            const questionPool = selectedSubject.pool;
+            
+            // Use the same logic as in the test engine
+            const adjustedIndex = (poolIndex + (solutionData.testNumber - 1) * 3) % questionPool.length;
+            
+            return questionPool[adjustedIndex] || questionPool[0]; // Fallback to first question if index is invalid
+        }
+
+        function generateQuestionHtml(questionNumber, questionData, userAnswer, correctAnswer, status, statusClass) {
+            let optionsHtml = '';
+            
+            questionData.options.forEach((option, index) => {
+                const optionLetter = String.fromCharCode(65 + index);
+                let optionClass = 'option-normal';
+                let icon = '';
+                
+                if (optionLetter === correctAnswer) {
+                    optionClass = 'option-correct';
+                    icon = '<i class="fas fa-check-circle me-2"></i>';
+                } else if (userAnswer && optionLetter === userAnswer && userAnswer !== correctAnswer) {
+                    optionClass = 'option-user-incorrect';
+                    icon = '<i class="fas fa-times-circle me-2"></i>';
+                }
+                
+                optionsHtml += `
+                    <div class="option-item ${optionClass}">
+                        ${icon}${optionLetter}) ${option}
+                    </div>
+                `;
+            });
+            
+            return `
+                <div class="question-card" data-status="${status.toLowerCase()}">
+                    <div class="question-header">
+                        <span class="question-number">Q${questionNumber}</span>
+                        <span class="question-text">${questionData.question}</span>
+                        <span class="answer-status ${statusClass}">${status}</span>
+                    </div>
+                    <div class="options-section">
+                        <div class="mb-3">
+                            <strong>Your Answer:</strong> ${userAnswer || 'Not Attempted'} | 
+                            <strong>Correct Answer:</strong> ${correctAnswer}
+                        </div>
+                        ${optionsHtml}
+                    </div>
+                    <div class="explanation-section">
+                        <div class="explanation-title">
+                            <i class="fas fa-lightbulb me-2"></i>Explanation
+                        </div>
+                        <div class="explanation-text">${questionData.explanation}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function filterQuestions(filter) {
+            currentFilter = filter;
+            
+            // Update active filter button
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Show/hide questions based on filter
+            document.querySelectorAll('.question-card').forEach(card => {
+                const status = card.getAttribute('data-status');
+                
+                if (filter === 'all' || status === filter) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function goBackToResults() {
+            window.location.href = 'result.html';
+        }
+    </script>
+</body>
+</html>

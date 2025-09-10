@@ -164,11 +164,7 @@
                         <i class="fas fa-clock"></i> <span id="timeDisplay">01:30:00</span>
                     </div>
                 </div>
-                <div class="col-md-4 text-end">
-                    <button class="btn btn-outline-light btn-sm" onclick="toggleFullScreen()">
-                        <i class="fas fa-expand"></i> Full Screen
-                    </button>
-                </div>
+                
             </div>
         </div>
     </div>
@@ -198,15 +194,16 @@
                                 <!-- Options loaded dynamically -->
                             </div>
                             <div class="control-buttons">
+                                <button class="btn-custom btn-save-next" onclick="saveAndNext()">
+                                    <i class="fas fa-arrow-right"></i> Save & Next
+                                </button>
                                 <button class="btn-custom btn-mark" onclick="markForReview()">
                                     <i class="fas fa-bookmark"></i> Mark & Next
                                 </button>
                                 <button class="btn-custom btn-clear" onclick="clearResponse()">
                                     <i class="fas fa-times"></i> Clear Response
                                 </button>
-                                <button class="btn-custom btn-save-next" onclick="saveAndNext()">
-                                    <i class="fas fa-arrow-right"></i> Save & Next
-                                </button>
+                                
                             </div>
                         </div>
                     </div>
