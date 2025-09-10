@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSSSC Mock Test 1 - OSSSC CRE 2025</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c5f45;
+            --secondary-color: #f8f9fa;
+            --accent-color: #28a745;
+            --text-color: #343a40;
+            --border-color: #dee2e6;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        .exam-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #20c997 100%);
+            color: white;
+            padding: 15px 0;
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .exam-header h4 {
+            margin: 0; font-weight: bold;
+        }
+        .timer {
+            background: rgba(255,255,255,0.2);
+            border-radius: 25px;
+            padding: 8px 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .main-content {
+            margin-top: 80px; padding: 20px 0;
+        }
+        .question-panel {
+            background: white; border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 20px; overflow: hidden;
+        }
+        .question-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; padding: 15px 20px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .question-content {
+            padding: 25px;
+        }
+        .question-text {
+            font-size: 1.1rem; line-height: 1.6;
+            margin-bottom: 20px; color: var(--text-color);
+        }
+        .options-container {
+            margin: 20px 0;
+        }
+        .option-item {
+            background: var(--secondary-color);
+            border: 2px solid #e9ecef; border-radius: 8px;
+            padding: 12px 15px; margin-bottom: 10px;
+            cursor: pointer; transition: all 0.3s ease;
+            display: flex; align-items: center;
+        }
+        .option-item:hover {
+            background: #e3f2fd; border-color: #2196f3;
+        }
+        .option-item.selected {
+            background: #e8f5e8; border-color: var(--accent-color);
+            color: var(--accent-color); font-weight: bold;
+        }
+        .option-radio { margin-right: 10px; }
+        .navigation-panel {
+            background: white; border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            padding: 20px; position: sticky; top: 100px;
+            height: fit-content;
+        }
+        .question-grid {
+            display: grid; grid-template-columns: repeat(10, 1fr);
+            gap: 8px; margin: 15px 0;
+        }
+        .question-nav-btn {
+            aspect-ratio: 1; border: none; border-radius: 6px;
+            font-weight: bold; font-size: 0.9rem; cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex; align-items: center; justify-content: center;
+            min-height: 35px;
+        }
+        .not-visited { background: #f8f9fa; color: #6c757d; border: 1px solid #dee2e6; }
+        .answered { background: var(--accent-color); color: white; }
+        .not-answered { background: var(--danger-color); color: white; }
+        .marked { background: var(--warning-color); color: black; }
+        .current { background: #007bff; color: white; transform: scale(1.1); }
+        .control-buttons {
+            display: flex; gap: 10px; justify-content: space-between;
+            margin-top: 20px;
+        }
+        .btn-custom {
+            padding: 12px 25px; border-radius: 25px;
+            font-weight: bold; border: none; transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .btn-mark { background: var(--warning-color); color: black; }
+        .btn-clear { background: #6c757d; color: white; }
+        .btn-save-next { background: var(--accent-color); color: white; }
+        .btn-submit { background: var(--danger-color); color: white; }
+        .btn-custom:hover {
+            transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .subject-indicator {
+            display: inline-block; padding: 4px 12px;
+            background: linear-gradient(135deg, #ff7b7b 0%, #667eea 100%);
+            color: white; border-radius: 15px; font-size: 0.85rem; font-weight: bold;
+        }
+        .progress-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; padding: 15px; border-radius: 8px;
+            margin-bottom: 20px; text-align: center;
+        }
+        .progress-stats {
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: 15px; margin-top: 10px;
+        }
+        .stat-item { text-align: center; }
+        .stat-number { font-size: 1.5rem; font-weight: bold; display: block; }
+        .stat-label { font-size: 0.9rem; opacity: 0.9; }
+        .legend { margin-top: 20px; }
+        .legend-item { display: flex; align-items: center; margin-bottom: 8px; font-size: 0.9rem; }
+        .legend-color { width: 20px; height: 20px; border-radius: 4px; margin-right: 10px; }
+        @media (max-width: 768px) {
+            .main-content { margin-top: 70px; }
+            .exam-header h4 { font-size: 1.2rem; }
+            .timer { font-size: 1rem; padding: 6px 15px; }
+            .question-grid { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+            .control-buttons { flex-direction: column; gap: 8px; }
+            .progress-stats { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        }
+        .modal-content { border-radius: 15px; border: none; }
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; border-radius: 15px 15px 0 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Exam Header -->
+    <div class="exam-header">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-md-4">
+                    <h4><i class="fas fa-file-alt"></i> OSSSC Mock Test 1</h4>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="timer" id="timer">
+                        <i class="fas fa-clock"></i> <span id="timeDisplay">01:30:00</span>
+                    </div>
+                </div>
+                <div class="col-md-4 text-end">
+                    <button class="btn btn-outline-light btn-sm" onclick="toggleFullScreen()">
+                        <i class="fas fa-expand"></i> Full Screen
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Question Panel -->
+                <div class="col-lg-8">
+                    <div class="question-panel">
+                        <div class="question-header">
+                            <div>
+                                <span class="subject-indicator" id="subjectIndicator">Mathematics</span>
+                                <span class="ms-3">Question <span id="currentQuestionNo">1</span> of 100</span>
+                            </div>
+                            <div>
+                                <button class="btn btn-outline-light btn-sm" onclick="markForReview()">
+                                    <i class="fas fa-bookmark"></i> Mark for Review
+                                </button>
+                            </div>
+                        </div>
+                        <div class="question-content">
+                            <div class="question-text" id="questionText">
+                                Loading question...
+                            </div>
+                            <div class="options-container" id="optionsContainer">
+                                <!-- Options loaded dynamically -->
+                            </div>
+                            <div class="control-buttons">
+                                <button class="btn-custom btn-mark" onclick="markForReview()">
+                                    <i class="fas fa-bookmark"></i> Mark & Next
+                                </button>
+                                <button class="btn-custom btn-clear" onclick="clearResponse()">
+                                    <i class="fas fa-times"></i> Clear Response
+                                </button>
+                                <button class="btn-custom btn-save-next" onclick="saveAndNext()">
+                                    <i class="fas fa-arrow-right"></i> Save & Next
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Panel -->
+                <div class="col-lg-4">
+                    <div class="navigation-panel">
+                        <div class="progress-info">
+                            <h5><i class="fas fa-chart-pie"></i> Test Progress</h5>
+                            <div class="progress-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number" id="answeredCount">0</span>
+                                    <span class="stat-label">Answered</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number" id="notAnsweredCount">100</span>
+                                    <span class="stat-label">Not Answered</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number" id="markedCount">0</span>
+                                    <span class="stat-label">Marked</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number" id="notVisitedCount">99</span>
+                                    <span class="stat-label">Not Visited</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h6><i class="fas fa-th"></i> Question Navigation</h6>
+                        <div class="mb-3">
+                            <strong class="text-primary">Mathematics (1-20)</strong>
+                            <div class="question-grid" id="mathGrid"></div>
+                        </div>
+                        <div class="mb-3">
+                            <strong class="text-success">General Studies (21-40)</strong>
+                            <div class="question-grid" id="gsGrid"></div>
+                        </div>
+                        <div class="mb-3">
+                            <strong class="text-info">English (41-60)</strong>
+                            <div class="question-grid" id="englishGrid"></div>
+                        </div>
+                        <div class="mb-3">
+                            <strong class="text-warning">Odia (61-80)</strong>
+                            <div class="question-grid" id="odiaGrid"></div>
+                        </div>
+                        <div class="mb-3">
+                            <strong class="text-danger">Logical Reasoning (81-100)</strong>
+                            <div class="question-grid" id="reasoningGrid"></div>
+                        </div>
+
+                        <div class="legend">
+                            <h6><i class="fas fa-info-circle"></i> Legend</h6>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: var(--accent-color);"></div>
+                                <span>Answered</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: var(--danger-color);"></div>
+                                <span>Not Answered</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: var(--warning-color);"></div>
+                                <span>Marked for Review</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #f8f9fa; border: 1px solid #dee2e6;"></div>
+                                <span>Not Visited</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <button class="btn-custom btn-submit w-100" onclick="showSubmitModal()">
+                                <i class="fas fa-check"></i> Submit Test
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submit Confirmation Modal -->
+    <div class="modal fade submit-modal" id="submitModal" tabindex="-1" aria-labelledby="submitModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="submitModalLabel">
+                        <i class="fas fa-exclamation-triangle"></i> Submit Test Confirmation
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-warning">
+                        <i class="fas fa-warning"></i>
+                        <strong>Warning!</strong> Once you submit the test, you cannot make any changes.
+                    </div>
+                    <h6>Test Summary:</h6>
+                    <div class="summary-grid" style="display: grid; grid-template-columns: repeat(2,1fr); gap:15px; margin:20px 0;">
+                        <div class="summary-item" style="background:#f8f9fa; padding:15px; border-radius:8px; text-align:center;">
+                            <strong id="summaryAnswered">0</strong><br><small>Questions Answered</small>
+                        </div>
+                        <div class="summary-item" style="background:#f8f9fa; padding:15px; border-radius:8px; text-align:center;">
+                            <strong id="summaryNotAnswered">100</strong><br><small>Questions Not Answered</small>
+                        </div>
+                        <div class="summary-item" style="background:#f8f9fa; padding:15px; border-radius:8px; text-align:center;">
+                            <strong id="summaryMarked">0</strong><br><small>Questions Marked</small>
+                        </div>
+                        <div class="summary-item" style="background:#f8f9fa; padding:15px; border-radius:8px; text-align:center;">
+                            <strong id="summaryTimeLeft">01:30:00</strong><br><small>Time Remaining</small>
+                        </div>
+                    </div>
+                    <p class="text-center mt-3">Are you sure you want to submit your test?</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="button" class="btn btn-danger" onclick="submitTest()">
+                        <i class="fas fa-check"></i> Submit Test
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="mock-test-engine.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeMockTest(1);
+        });
+    </script>
+</body>
+</html>
